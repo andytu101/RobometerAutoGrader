@@ -1,0 +1,13 @@
+{
+  "suite": "language_following_easy",
+  "method": "grid_search",
+  "probe_thresholds": {
+    "reach_correct_fruit": 0.03,
+    "pick_correct_fruit": 0.1,
+    "pick_any_fruit": 0.1,
+    "reach_correct_place": 0.1,
+    "place_correct": 0.1
+  },
+  "calibration_exact": 0,
+  "calibration_mae": 0.0
+}

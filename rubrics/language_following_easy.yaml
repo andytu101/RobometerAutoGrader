@@ -1,0 +1,34 @@
+# Language Following Easy — 10 episodes, one task each.
+#
+# Per-episode task prompts are loaded from dataset metadata (meta/episodes.jsonl
+# or meta/episodes/*.parquet). Tasks are randomized per rollout, so do NOT
+# hardcode episode→task mappings here.
+#
+# Grading uses Robometer sub-queries mapped to the pan/basket/trash level rubrics
+# (0.25 / 0.5 / 0.75 / 1.0 for place tasks; 0.25 / 0.5 / 1.0 for trash tasks).
+
+name: language_following_easy
+grading_mode: language_levels
+ground_truth: language_following_easy_v2
+
+dataset: ~/RobometerAutoGrader/downloads/session003_103450_checkpoint-15000/episodes
+view: observation.images.top
+
+fps: 0.5
+max_frames: 12
+use_frame_steps: false
+frame_selection: keyframes
+success_threshold: 0.12
+scoring:
+  mode: sustained_peak
+  min_consecutive_frames: 2
+  sustain_ratio: 0.8
+probe_thresholds:
+  reach_correct_fruit: 0.03
+  pick_correct_fruit: 0.12
+  pick_any_fruit: 0.12
+  reach_correct_place: 0.12
+  place_correct: 0.12
+probe_delay_s: 1.5
+episode_delay_s: 5.0
+episode_retries: 2

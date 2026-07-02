@@ -1,0 +1,24 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+
+# Local outputs (regenerate with autograder)
+results/
+downloads/
+
+# Secrets
+.env
+*.pem
+
+# Large / generated artifacts (keep ground_truth/ and calibration/ in repo)
+benchmark/benchmark_summary.csv

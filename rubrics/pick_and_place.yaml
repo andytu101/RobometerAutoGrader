@@ -1,0 +1,33 @@
+# Rubric for: "Pick up the toy and place it into the basket."
+#
+# Each criterion is graded with a separate Robometer query using its own
+# sub-instruction. A criterion's points are awarded when the peak per-frame
+# success probability over the trajectory meets `success_threshold`.
+#
+# `requires_after` (optional) enforces temporal ordering: the criterion's
+# success frame must occur at/after the referenced criterion's success frame
+# (e.g. you can only "place" the toy after you've "picked it up").
+
+task: "Pick up the toy and place it into the basket."
+
+# Frames-per-second to sample from each video when sending to Robometer.
+fps: 0.5
+
+# Cap frames sent to the eval server (prevents GPU OOM on long episodes).
+max_frames: 20
+
+# Send frame-step expansion (0:1, 0:2, ...) to the server and aggregate.
+# Can improve alignment with training; slower. Default off.
+use_frame_steps: false
+
+criteria:
+  - id: pick_up
+    instruction: "pick up the toy fully off the table"
+    points: 0.5
+    success_threshold: 0.5
+
+  - id: place
+    instruction: "place the toy fully in the basket"
+    points: 0.5
+    success_threshold: 0.5
+    requires_after: pick_up
